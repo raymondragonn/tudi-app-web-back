@@ -24,9 +24,8 @@ Prerequisites: Python 3, a MySQL database named `tudi` and a Stripe account.
 pip install -r requirements.txt
 ```
 
-2. Create a `.env` file with `STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` and, optionally, `STRIPE_SUCCESS_URL` and `STRIPE_CANCEL_URL`.
-3. Set the database connection string in `database.py` (`URL_DATABASE`). Tables are created on startup.
-4. Run the API:
+2. Copy `.env.example` to `.env` and fill in `DATABASE_URL` (e.g. `mysql+pymysql://user:password@localhost:3306/tudi`), `JWT_SECRET`, `SMTP_USER`, `SMTP_PASSWORD`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` and, optionally, `STRIPE_SUCCESS_URL` and `STRIPE_CANCEL_URL`. Tables are created on startup.
+3. Run the API:
 
 ```bash
 uvicorn main:app --reload

@@ -1,13 +1,17 @@
+import os
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from schemas.support import HelpRequest
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Configuración de email - misma que auth_service
 SMTP_SERVER = "smtp.hostinger.com"
 SMTP_PORT = 587  
-SMTP_USER = "hello@ferandsean.com"
-SMTP_PASSWORD = "F3R&S34N@wedding"
+SMTP_USER = os.environ.get("SMTP_USER")
+SMTP_PASSWORD = os.environ.get("SMTP_PASSWORD")
 SUPPORT_EMAIL = "hello@ferandsean.com"  # Email donde se recibirán las solicitudes de ayuda
 
 def send_help_request_email(help_request: HelpRequest):

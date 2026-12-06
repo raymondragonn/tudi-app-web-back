@@ -4,12 +4,16 @@ from models import User
 from schemas.user import UserCreate
 from jose import jwt, JWTError
 from datetime import datetime, timedelta
+import os
 import secrets
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
+from dotenv import load_dotenv
 
-SECRET_KEY = "your_secret_key"
+load_dotenv()
+
+SECRET_KEY = os.environ.get("JWT_SECRET")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 720
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
@@ -17,8 +21,8 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 # Configuración de email - Hostinger SMTP
 SMTP_SERVER = "smtp.hostinger.com"
 SMTP_PORT = 587  
-SMTP_USER = "hello@ferandsean.com"
-SMTP_PASSWORD = "F3R&S34N@wedding"
+SMTP_USER = os.environ.get("SMTP_USER")
+SMTP_PASSWORD = os.environ.get("SMTP_PASSWORD")
 FRONTEND_URL = "http://localhost:4200"
 
 # User helpers

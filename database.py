@@ -1,8 +1,12 @@
+import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.ext.declarative import declarative_base
 
-URL_DATABASE = 'mysql+pymysql://EduardoTudi:Eduardo%40Tudi2025@localhost:3306/tudi'
+load_dotenv()
+
+URL_DATABASE = os.environ.get('DATABASE_URL')
 
 engine = create_engine(URL_DATABASE)
 
